@@ -297,8 +297,14 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: none;
-            opacity: 0.2
+            background: linear-gradient(90deg, rgba(10, 30, 66, .94) 0%, rgba(10, 30, 66, .82) 45%, rgba(10, 30, 66, .35) 100%), url('./kims-about-hero.jpg') center 75%/cover no-repeat;
+            opacity: 1
+        }
+
+        @media (max-width: 900px) {
+            .page-hero::before {
+                background: linear-gradient(rgba(10, 30, 66, .84), rgba(10, 30, 66, .84)), url('./kims-about-hero.jpg') center 75%/cover no-repeat
+            }
         }
 
         .page-hero-inner {
@@ -1180,7 +1186,7 @@
         <div class="container">
             <div class="story-wrap">
                 <div class="story-img reveal-l">
-                    <img src="./kims-about-banner.png" alt="Kondaiah Institute of Medical Sciences and Research Center, Bellary">
+                    <img src="./kims-about-photo.jpg" alt="Close-up of a laboratory microscope">
                 </div>
                 <div class="reveal-r">
                     <div class="sec-tag">Our Story</div>
