@@ -1,0 +1,389 @@
+/* Styles used only on students.html (loaded after common.css) */
+
+.nav-links>li>a.active {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+/* ── PAGE HERO ── */
+.page-hero {
+    background: linear-gradient(135deg, #061022 0%, var(--navy) 50%, #0c2040 100%);
+}
+
+.page-hero::before {
+    background: url('https://images.unsplash.com/photo-1663162551013-8bb8ab151e11?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .45);
+    margin-bottom: 18px;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, .45);
+}
+
+.breadcrumb a:hover {
+    color: var(--sky);
+}
+
+.breadcrumb [data-lucide] {
+    width: 12px;
+    height: 12px;
+}
+
+.sec-title {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.reveal {
+    transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+/* QUICK LINKS GRID */
+.ql-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.ql-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--light);
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform .28s, box-shadow .28s, border-color .28s;
+    cursor: pointer;
+}
+
+.ql-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.ql-icon [data-lucide] {
+    width: 26px;
+    height: 26px;
+    color: var(--blue);
+}
+
+.ql-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.ql-card p {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.55;
+}
+
+/* HOSTEL */
+.hostel-bg {
+    background: var(--off);
+}
+
+.hostel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.hostel-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--light);
+    transition: transform .28s, box-shadow .28s;
+}
+
+.hostel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hostel-img {
+    height: 200px;
+    overflow: hidden;
+}
+
+.hostel-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.hostel-card:hover .hostel-img img {
+    transform: scale(1.05);
+}
+
+.hostel-body {
+    padding: 22px 24px;
+}
+
+.hostel-body h3 {
+    font-family: var(--font-main);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.hostel-body p {
+    font-size: 13.5px;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.hostel-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ha-chip {
+    font-size: 11.5px;
+    font-weight: 500;
+    background: #f0f9ff;
+    color: #0369a1;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #bae6fd;
+}
+
+/* CLUBS */
+.clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.club-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--light);
+    padding: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color .22s, box-shadow .22s, transform .22s;
+}
+
+.club-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.club-icon [data-lucide] {
+    width: 22px;
+    height: 22px;
+}
+
+.club-blue {
+    background: #eff6ff;
+}
+
+.club-blue [data-lucide] {
+    color: var(--blue);
+}
+
+.club-gold {
+    background: #fffbeb;
+}
+
+.club-gold [data-lucide] {
+    color: #d97706;
+}
+
+.club-green {
+    background: #f0fdf4;
+}
+
+.club-green [data-lucide] {
+    color: #16a34a;
+}
+
+.club-purple {
+    background: #faf5ff;
+}
+
+.club-purple [data-lucide] {
+    color: #7c3aed;
+}
+
+.club-red {
+    background: #fef2f2;
+}
+
+.club-red [data-lucide] {
+    color: #dc2626;
+}
+
+.club-cyan {
+    background: #f0fdfa;
+}
+
+.club-cyan [data-lucide] {
+    color: #0891b2;
+}
+
+.club-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.club-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+/* DOWNLOADS */
+.dl-list {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--light);
+    margin-top: 36px;
+}
+
+.dl-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--off2);
+    transition: background .2s;
+    cursor: pointer;
+}
+
+.dl-item:last-child {
+    border-bottom: none;
+}
+
+.dl-item:hover {
+    background: var(--off);
+}
+
+.dl-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dl-icon [data-lucide] {
+    color: #dc2626;
+    width: 18px;
+    height: 18px;
+}
+
+.dl-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dl-body h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dl-body span {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.dl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--off);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gray);
+    transition: background .2s, color .2s;
+}
+
+.dl-item:hover .dl-btn {
+    background: var(--navy);
+    color: #fff;
+}
+
+.dl-btn [data-lucide] {
+    width: 15px;
+    height: 15px;
+}
+
+.footer-contact-item span,
+.footer-contact-item a {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .48);
+    line-height: 1.55;
+    transition: color .2s;
+}
+
+@media (max-width:1100px) {
+    .ql-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width:900px) {
+    .clubs-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hostel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:640px) {
+    .clubs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ql-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

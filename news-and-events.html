@@ -2,1444 +2,32 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/png" href="kims-favicon.png">
+    <link rel="icon" type="image/png" href="assets/images/kims-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>News &amp; Events | KIMS</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <style>
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: #1e293b;
-            background: #fff;
-            overflow-x: hidden
-        }
-
-        img {
-            max-width: 100%;
-            display: block
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit
-        }
-
-        ul {
-            list-style: none
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer
-        }
-
-        :root {
-            --navy: #0d1f3c;
-            --navy2: #112240;
-            --navy3: #1a3a6e;
-            --blue: #1a56db;
-            --blue2: #1e40af;
-            --gold: #c8922a;
-            --gold2: #f0b429;
-            --off: #f0f5fa;
-            --off2: #f1f5f9;
-            --gray: #64748b;
-            --light: #e2e8f0;
-            --radius: 12px;
-            --shadow: 0 4px 24px rgba(13, 31, 60, .10);
-            --shadow-lg: 0 12px 48px rgba(13, 31, 60, .18)
-        }
-
-        /* ── NAVBAR ── */
-        #navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: #fff;
-            border-bottom: 1px solid var(--light);
-            transition: box-shadow .3s
-        }
-
-        #navbar.scrolled {
-            box-shadow: 0 4px 32px rgba(0, 0, 0, .12)
-        }
-
-        .nav-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 32px
-        }
-
-        .nav-logo img {
-            width: 80px;
-            object-fit: contain
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px
-        }
-
-        .nav-links>li {
-            position: relative
-        }
-
-        .nav-links>li>a,
-        .nav-links>li>button {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 8px 13px;
-            border-radius: 7px;
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--navy);
-            background: none;
-            border: none;
-            transition: color .2s, background .2s;
-            white-space: nowrap
-        }
-
-        .nav-links>li>a:hover,
-        .nav-links>li>button:hover {
-            color: var(--gold2);
-        }
-
-        .nav-links>li>a [data-lucide],
-        .nav-links>li>button [data-lucide] {
-            width: 13px;
-            height: 13px;
-            transition: transform .25s;
-            flex-shrink: 0
-        }
-
-        .nav-links>li.open>button [data-lucide="chevron-down"] {
-            transform: rotate(180deg)
-        }
-
-        .dropdown {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(-6px);
-            background: var(--navy);
-            border: 1px solid rgba(255, 255, 255, .1);
-            border-radius: var(--radius);
-            padding: 6px;
-            min-width: 215px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .22s, transform .22s;
-            box-shadow: var(--shadow-lg)
-        }
-
-        .nav-links>li.open .dropdown {
-            opacity: 1;
-            pointer-events: all;
-            transform: translateX(-50%) translateY(0)
-        }
-
-        .dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            border-radius: 7px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, .75);
-            transition: background .18s, color .18s
-        }
-
-        .dropdown a:hover {
-            background: rgba(255, 255, 255, .09);
-            color: #fff
-        }
-
-        .dropdown a [data-lucide] {
-            width: 14px;
-            height: 14px;
-            color: var(--gold2);
-            flex-shrink: 0
-        }
-
-        .dropdown-divider {
-            height: 1px;
-            background: rgba(255, 255, 255, .07);
-            margin: 4px 8px
-        }
-
-        .nav-cta {
-            background: var(--gold2) !important;
-            color: var(--navy) !important;
-            padding: 9px 20px !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            font-size: 13px !important;
-            margin-left: 8px;
-            transition: background .2s, transform .15s !important;
-            border: none !important
-        }
-
-        .nav-cta:hover {
-            background: var(--gold) !important;
-            transform: translateY(-1px) !important
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            padding: 8px;
-            border: none;
-            background: none
-        }
-
-        .hamburger span {
-            width: 22px;
-            height: 2px;
-            background: var(--navy);
-            border-radius: 2px;
-            transition: .3s;
-            display: block
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg)
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg)
-        }
-
-        .mobile-nav {
-            position: fixed;
-            top: 58px;
-            left: 0;
-            width: 100%;
-            background: var(--navy);
-            z-index: 998;
-            padding: 24px 0 0;
-            border-top: 1px solid rgba(255, 255, 255, .08);
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height .4s cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .mobile-nav.open {
-            max-height: 600px
-        }
-
-        .mobile-nav a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 32px;
-            font-size: 15px;
-            color: rgba(255, 255, 255, .78);
-            border-bottom: 1px solid rgba(255, 255, 255, .05);
-            transition: color .2s, padding-left .2s
-        }
-
-        .mobile-nav a [data-lucide] {
-            width: 15px;
-            height: 15px;
-            color: var(--gold2);
-            flex-shrink: 0
-        }
-
-        .mobile-nav a:hover {
-            color: var(--gold2);
-            padding-left: 40px
-        }
-
-        /* ── PAGE HERO ── */
-        .page-hero {
-            padding: 140px 0 80px;
-            background: linear-gradient(135deg, #07111f 0%, var(--navy) 50%, #0c2348 100%);
-            position: relative;
-            overflow: hidden
-        }
-
-        .page-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=60') center/cover no-repeat;
-            opacity: 0.2
-        }
-
-        .page-hero-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 32px;
-            position: relative;
-            z-index: 1
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, .45);
-            margin-bottom: 18px
-        }
-
-        .breadcrumb a {
-            color: rgba(255, 255, 255, .45);
-            transition: color .2s
-        }
-
-        .breadcrumb a:hover {
-            color: var(--gold2)
-        }
-
-        .breadcrumb [data-lucide] {
-            width: 12px;
-            height: 12px
-        }
-
-        .page-hero-inner h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(36px, 5vw, 64px);
-            font-weight: 900;
-            color: #fff;
-            line-height: 1.1;
-            margin-bottom: 18px
-        }
-
-        .page-hero-inner h1 em {
-            color: var(--gold2);
-            font-style: normal
-        }
-
-        .page-hero-inner p {
-            font-size: 17px;
-            color: rgba(255, 255, 255, .65);
-            max-width: 560px;
-            line-height: 1.75;
-            font-weight: 300
-        }
-
-        /* ── SHARED ── */
-        section {
-            padding: 96px 0
-        }
-
-        .container {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 32px
-        }
-
-        .sec-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 14px
-        }
-
-        .sec-tag::before {
-            content: '';
-            width: 26px;
-            height: 2px;
-            background: var(--gold);
-            border-radius: 2px
-        }
-
-        .sec-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(28px, 3.5vw, 44px);
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1.2;
-            margin-bottom: 14px
-        }
-
-        .sec-sub {
-            font-size: 16px;
-            color: var(--gray);
-            line-height: 1.75;
-            max-width: 560px
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity .7s ease, transform .7s ease
-        }
-
-        .reveal.in {
-            opacity: 1;
-            transform: translateY(0)
-        }
-
-        /* ── TABS ── */
-        .ne-tabs {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 48px;
-            background: #fff;
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid var(--light);
-            width: fit-content
-        }
-
-        .ne-tab {
-            padding: 10px 22px;
-            border-radius: 9px;
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--gray);
-            border: none;
-            background: none;
-            transition: background .2s, color .2s;
-            cursor: pointer
-        }
-
-        .ne-tab.active {
-            background: var(--navy);
-            color: #fff;
-            font-weight: 600
-        }
-
-        /* ── NEWS SECTION ── */
-        .news-section {
-            display: none
-        }
-
-        .news-section.active {
-            display: block
-        }
-
-        /* Featured news card */
-        .news-featured-wrap {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 28px;
-            margin-bottom: 40px;
-            align-items: center;
-        }
-
-        .news-featured-card {
-            border-radius: 20px;
-            overflow: hidden;
-            position: relative;
-            height: 440px;
-            cursor: pointer;
-            transition: box-shadow .3s
-        }
-
-        .news-featured-card:hover {
-            box-shadow: var(--shadow-lg)
-        }
-
-        .news-featured-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .6s ease
-        }
-
-        .news-featured-card:hover img {
-            transform: scale(1.04)
-        }
-
-        .nfc-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(13, 31, 60, .92) 0%, rgba(13, 31, 60, .3) 55%, transparent 100%)
-        }
-
-        .nfc-body {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 32px
-        }
-
-        .news-cat {
-            display: inline-block;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px
-        }
-
-        .cat-admissions {
-            background: rgba(26, 86, 219, .9);
-            color: #fff
-        }
-
-        .cat-events {
-            background: rgba(200, 146, 42, .9);
-            color: #fff
-        }
-
-        .cat-notice {
-            background: rgba(15, 118, 110, .9);
-            color: #fff
-        }
-
-        .cat-research {
-            background: rgba(124, 58, 237, .9);
-            color: #fff
-        }
-
-        .cat-achievement {
-            background: rgba(220, 38, 38, .9);
-            color: #fff
-        }
-
-        .cat-faculty {
-            background: rgba(5, 150, 105, .9);
-            color: #fff
-        }
-
-        .cat-infrastructure {
-            background: rgba(14, 165, 233, .9);
-            color: #fff
-        }
-
-        .nfc-body h2 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.3;
-            margin-bottom: 10px
-        }
-
-        .nfc-body p {
-            font-size: 14px;
-            color: rgba(255, 255, 255, .7);
-            line-height: 1.6;
-            margin-bottom: 14px
-        }
-
-        .nfc-meta {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, .5)
-        }
-
-        .nfc-meta span {
-            display: flex;
-            align-items: center;
-            gap: 4px
-        }
-
-        .nfc-meta [data-lucide] {
-            width: 12px;
-            height: 12px
-        }
-
-        /* Side news stack */
-        .news-side-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 16px
-        }
-
-        .news-side-card {
-            display: flex;
-            gap: 14px;
-            background: #fff;
-            border-radius: 14px;
-            border: 1px solid var(--light);
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform .25s, box-shadow .25s
-        }
-
-        .nsc-img {
-            width: 100px;
-            flex-shrink: 0;
-            overflow: hidden
-        }
-
-        .nsc-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .45s
-        }
-
-        .news-side-card:hover .nsc-img img {
-            transform: scale(1.08)
-        }
-
-        .nsc-body {
-            padding: 14px 16px 14px 0;
-            flex: 1;
-            min-width: 0
-        }
-
-        .nsc-body h4 {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--navy);
-            line-height: 1.4;
-            margin-bottom: 6px;
-            margin-top: 6px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden
-        }
-
-        .nsc-date {
-            font-size: 11.5px;
-            color: var(--gray);
-            display: flex;
-            align-items: center;
-            gap: 4px
-        }
-
-        .nsc-date [data-lucide] {
-            width: 11px;
-            height: 11px
-        }
-
-        /* All news grid */
-        .all-news-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 40px
-        }
-
-        .news-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--light);
-            cursor: pointer;
-            transition: transform .28s, box-shadow .28s
-        }
-
-        .nc-img {
-            height: 200px;
-            overflow: hidden;
-            position: relative
-        }
-
-        .nc-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s
-        }
-
-        .news-card:hover .nc-img img {
-            transform: scale(1.06)
-        }
-
-        .nc-body {
-            padding: 20px
-        }
-
-        .nc-body h3 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1.35;
-            margin-bottom: 8px;
-            margin-top: 8px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden
-        }
-
-        .nc-body p {
-            font-size: 13.5px;
-            color: var(--gray);
-            line-height: 1.65;
-            margin-bottom: 14px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden
-        }
-
-        .nc-meta {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 12px;
-            color: var(--gray)
-        }
-
-        .nc-meta span {
-            display: flex;
-            align-items: center;
-            gap: 4px
-        }
-
-        .nc-meta [data-lucide] {
-            width: 12px;
-            height: 12px
-        }
-
-        .read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--blue);
-            margin-top: 10px;
-            transition: gap .2s
-        }
-
-        .read-more:hover {
-            gap: 8px
-        }
-
-        .read-more [data-lucide] {
-            width: 13px;
-            height: 13px
-        }
-
-        /* ── EVENTS ── */
-        .events-hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 40px
-        }
-
-        .event-card {
-            background: #fff;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid var(--light);
-            cursor: pointer;
-            transition: transform .28s, box-shadow .28s
-        }
-
-        .ec-img {
-            height: 200px;
-            overflow: hidden;
-            position: relative
-        }
-
-        .ec-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s
-        }
-
-        .event-card:hover .ec-img img {
-            transform: scale(1.06)
-        }
-
-        .ec-date-badge {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: var(--navy);
-            color: #fff;
-            border-radius: 10px;
-            padding: 8px 12px;
-            text-align: center;
-            line-height: 1;
-            min-width: 52px
-        }
-
-        .ec-date-badge strong {
-            display: block;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--gold2)
-        }
-
-        .ec-date-badge span {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: rgba(255, 255, 255, .65)
-        }
-
-        .ec-body {
-            padding: 20px
-        }
-
-        .ec-body h3 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 8px;
-            line-height: 1.45
-        }
-
-        .ec-body p {
-            font-size: 13px;
-            color: var(--gray);
-            line-height: 1.6;
-            margin-bottom: 14px
-        }
-
-        .ec-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px
-        }
-
-        .ec-location {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            color: var(--gray)
-        }
-
-        .ec-location [data-lucide] {
-            width: 13px;
-            height: 13px;
-            color: var(--blue)
-        }
-
-        .ec-register {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #fff;
-            background: var(--navy);
-            padding: 6px 14px;
-            border-radius: 7px;
-            transition: background .2s
-        }
-
-        .ec-register:hover {
-            background: var(--navy3)
-        }
-
-        .ec-register [data-lucide] {
-            width: 12px;
-            height: 12px
-        }
-
-        /* Past events list */
-        .past-events-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            background: #fff;
-            border-radius: 16px;
-            border: 1px solid var(--light);
-            overflow: hidden;
-            margin-top: 36px
-        }
-
-        .past-event-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 18px 24px;
-            border-bottom: 1px solid var(--off2);
-            transition: background .2s;
-            cursor: pointer
-        }
-
-        .past-event-item:last-child {
-            border-bottom: none
-        }
-
-        .past-event-item:hover {
-            background: var(--off)
-        }
-
-        .pei-date {
-            min-width: 52px;
-            text-align: center;
-            flex-shrink: 0
-        }
-
-        .pei-date strong {
-            display: block;
-            font-family: 'Poppins', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1
-        }
-
-        .pei-date span {
-            font-size: 10.5px;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: var(--gray)
-        }
-
-        .pei-divider {
-            width: 1px;
-            height: 44px;
-            background: var(--light);
-            flex-shrink: 0
-        }
-
-        .pei-body {
-            flex: 1;
-            min-width: 0
-        }
-
-        .pei-body h4 {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 3px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .pei-body p {
-            font-size: 12.5px;
-            color: var(--gray)
-        }
-
-        .pei-tag {
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            padding: 3px 10px;
-            border-radius: 20px;
-            flex-shrink: 0
-        }
-
-        .pei-tag.completed {
-            background: #dcfce7;
-            color: #15803d
-        }
-
-        .pei-tag.upcoming {
-            background: #dbeafe;
-            color: #1e40af
-        }
-
-        /* ── NOTICES ── */
-        .notices-section {
-            display: none
-        }
-
-        .notices-section.active {
-            display: block
-        }
-
-        .notice-list {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--light)
-        }
-
-        .notice-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 18px 24px;
-            border-bottom: 1px solid var(--off2);
-            transition: background .2s;
-            cursor: pointer
-        }
-
-        .notice-item:last-child {
-            border-bottom: none
-        }
-
-        .notice-item:hover {
-            background: var(--off)
-        }
-
-        .notice-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0
-        }
-
-        .notice-icon.pdf {
-            background: #fef2f2
-        }
-
-        .notice-icon.pdf [data-lucide] {
-            color: #dc2626;
-            width: 18px;
-            height: 18px
-        }
-
-        .notice-icon.info {
-            background: #eff6ff
-        }
-
-        .notice-icon.info [data-lucide] {
-            color: var(--blue);
-            width: 18px;
-            height: 18px
-        }
-
-        .notice-icon.alert {
-            background: #fffbeb
-        }
-
-        .notice-icon.alert [data-lucide] {
-            color: #d97706;
-            width: 18px;
-            height: 18px
-        }
-
-        .notice-body {
-            flex: 1;
-            min-width: 0
-        }
-
-        .notice-body h4 {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 3px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .notice-body span {
-            font-size: 12px;
-            color: var(--gray)
-        }
-
-        .notice-new {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            background: #dcfce7;
-            color: #15803d;
-            padding: 2px 8px;
-            border-radius: 20px;
-            flex-shrink: 0
-        }
-
-        .notice-dl {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            background: var(--off);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: var(--gray);
-            transition: background .2s, color .2s
-        }
-
-        .notice-item:hover .notice-dl {
-            background: var(--navy);
-            color: #fff
-        }
-
-        .notice-dl [data-lucide] {
-            width: 15px;
-            height: 15px
-        }
-
-        /* Newsletter subscribe */
-        .newsletter-bg {
-            background: var(--navy);
-            padding: 72px 0
-        }
-
-        .newsletter-inner {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-            padding: 0 32px
-        }
-
-        .newsletter-inner h2 {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(24px, 3vw, 36px);
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 12px
-        }
-
-        .newsletter-inner p {
-            font-size: 15px;
-            color: rgba(255, 255, 255, .55);
-            margin-bottom: 28px;
-            line-height: 1.7
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 10px
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 13px 16px;
-            border: 1.5px solid rgba(255, 255, 255, .15);
-            border-radius: 9px;
-            background: rgba(255, 255, 255, .07);
-            color: #fff;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: border-color .2s
-        }
-
-        .newsletter-form input::placeholder {
-            color: rgba(255, 255, 255, .3)
-        }
-
-        .newsletter-form input:focus {
-            border-color: var(--gold2)
-        }
-
-        .newsletter-form button {
-            padding: 13px 22px;
-            background: var(--gold2);
-            color: var(--navy);
-            border: none;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s;
-            white-space: nowrap
-        }
-
-        .newsletter-form button:hover {
-            background: var(--gold)
-        }
-
-        /* ── FOOTER ── */
-        footer {
-            background: var(--navy);
-            padding: 72px 0 0
-        }
-
-        .footer-grid {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 32px;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 52px
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px
-        }
-
-        .footer-logo img {
-            width: 80px;
-             
-        }
-
-        .footer-about p {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .45);
-            line-height: 1.75;
-            margin-bottom: 20px;
-            max-width: 290px
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 8px
-        }
-
-        .soc {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, .07);
-            border: 1px solid rgba(255, 255, 255, .1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255, 255, 255, .55);
-            transition: background .2s, color .2s, border-color .2s
-        }
-
-        .soc:hover {
-            background: var(--gold);
-            color: var(--navy);
-            border-color: var(--gold)
-        }
-
-        .footer-col h4 {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--gold2);
-            margin-bottom: 20px
-        }
-
-        .footer-col ul li {
-            margin-bottom: 9px
-        }
-
-        .footer-col ul li a {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .48);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: color .2s, padding-left .2s
-        }
-
-        .footer-col ul li a:hover {
-            color: #fff;
-            padding-left: 4px
-        }
-
-        .footer-col ul li a [data-lucide] {
-            width: 12px;
-            height: 12px;
-            flex-shrink: 0;
-            opacity: .6
-        }
-
-        .footer-contact-item {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-            align-items: flex-start
-        }
-
-        .footer-contact-item [data-lucide] {
-            width: 14px;
-            height: 14px;
-            color: var(--gold2);
-            flex-shrink: 0;
-            margin-top: 2px
-        }
-
-        .footer-contact-item span,
-        .footer-contact-item a {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .48);
-            line-height: 1.55;
-            transition: color .2s
-        }
-
-        .footer-contact-item a:hover {
-            color: #fff
-        }
-
-        .footer-bottom {
-            max-width: 1320px;
-            margin: 52px auto 0;
-            padding: 20px 32px;
-            border-top: 1px solid rgba(255, 255, 255, .07);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, .3);
-            flex-wrap: wrap;
-            gap: 10px
-        }
-
-        .footer-bottom a {
-            color: var(--gold2)
-        }
-
-        #btt {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            z-index: 900;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--navy3);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, .15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(10px);
-            transition: opacity .3s, transform .3s, background .2s
-        }
-
-        #btt.show {
-            opacity: 1;
-            pointer-events: all;
-            transform: translateY(0)
-        }
-
-        #btt:hover {
-            background: var(--gold2)
-        }
-
-        #btt [data-lucide] {
-            width: 18px;
-            height: 18px
-        }
-
-        @media(max-width:1100px) {
-            .news-featured-wrap {
-                grid-template-columns: 1fr
-            }
-
-            .news-featured-card {
-                height: 360px
-            }
-
-            .news-side-stack {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 16px
-            }
-
-            .events-hero-grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .all-news-grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 36px
-            }
-        }
-
-                @media(max-width:900px) {
-            .nav-logo img {
-                width: 80px;
-            }
-
-            .footer-logo img {
-                width: 160px;
-            }
-
-            .nav-links {
-                display: none
-            }
-
-            .hamburger {
-                display: flex
-            }
-
-            section {
-                padding: 64px 0
-            }
-
-            .all-news-grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .events-hero-grid {
-                grid-template-columns: 1fr 1fr
-            }
-        }
-
-        @media(max-width:640px) {
-            .footer-grid {
-                grid-template-columns: 1fr
-            }
-
-            .container {
-                padding: 0 20px
-            }
-
-            .nav-inner {
-                padding: 12px 20px
-            }
-
-            .ne-tabs {
-                flex-wrap: wrap
-            }
-
-            .news-side-stack {
-                grid-template-columns: 1fr
-            }
-
-            .newsletter-form {
-                flex-direction: column
-            }
-
-            .all-news-grid {
-                grid-template-columns: 1fr
-            }
-
-            .events-hero-grid {
-                grid-template-columns: 1fr
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/news-and-events.css">
+    <script src="assets/js/page-animation.js"></script>
 </head>
 
 <body>
+    <!-- EMBLEM SCREEN (opening and page change) -->
+    <div class="intro-screen" aria-hidden="true">
+        <div class="intro-emblem">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>
+            <img src="assets/images/kims-emblem.svg" alt="">
+        </div>
+        <div class="intro-text">Where <em>Knowledge</em> Meets Compassion</div>
+    </div>
 
     <!-- NAVBAR -->
     <nav id="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="nav-logo"><img src="./kims-logo.png"
+            <a href="index.html" class="nav-logo"><img src="assets/images/kims-logo.svg"
                     alt="KIMS Logo"></a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -1499,7 +87,6 @@
             <div class="ne-tabs reveal">
                 <button class="ne-tab active" onclick="switchTab('news', this)">Latest News</button>
                 <button class="ne-tab" onclick="switchTab('events', this)">Upcoming Events</button>
-                <button class="ne-tab" onclick="switchTab('past', this)">Past Events</button>
                 <button class="ne-tab" onclick="switchTab('notices', this)">Notices &amp; Circulars</button>
             </div>
 
@@ -1514,13 +101,11 @@
                             <div class="nfc-overlay"></div>
                             <div class="nfc-body">
                                 <span class="news-cat cat-admissions">Admissions</span>
-                                <h2>KIMS Officially Opens Admissions for Inaugural 2028 Batch</h2>
-                                <p>Applications are now open for MBBS and all postgraduate programs. The historic first
-                                    batch of KIMS sets a new benchmark for medical education in
-                                    Karnataka.
+                                <h2>Admissions for the First KIMS Batch in 2028</h2>
+                                <p>Our first batch begins in 2028. See the programs we are planning, the entrance exams you need, and how to prepare.
                                 </p>
                                 <div class="nfc-meta">
-                                    <span><i data-lucide="calendar"></i>March 15, 2028</span>
+                                    <span><i data-lucide="calendar"></i>Planned for 2028</span>
                                     <span><i data-lucide="clock"></i>2 min read</span>
                                 </div>
                             </div>
@@ -1536,8 +121,8 @@
                                 <div class="nsc-body">
                                     <span class="news-cat cat-events"
                                         style="font-size:9.5px;padding:2px 8px">Event</span>
-                                    <h4>Grand Inauguration Ceremony of KIMS Campus</h4>
-                                    <div class="nsc-date"><i data-lucide="calendar"></i>April 2, 2028</div>
+                                    <h4>KIMS Campus Inauguration Planned for 2028</h4>
+                                    <div class="nsc-date"><i data-lucide="calendar"></i>Planned for 2028</div>
                                 </div>
                             </div>
                         </a>
@@ -1549,8 +134,8 @@
                                 <div class="nsc-body">
                                     <span class="news-cat cat-infrastructure"
                                         style="font-size:9.5px;padding:2px 8px">Infrastructure</span>
-                                    <h4>World-Class Simulation Lab &amp; Smart Classrooms Ready for Students</h4>
-                                    <div class="nsc-date"><i data-lucide="calendar"></i>Feb 20, 2028</div>
+                                    <h4>Simulation Lab &amp; Smart Classrooms Planned at KIMS</h4>
+                                    <div class="nsc-date"><i data-lucide="calendar"></i>Planned for 2028</div>
                                 </div>
                             </div>
                         </a>
@@ -1562,8 +147,8 @@
                                 <div class="nsc-body">
                                     <span class="news-cat cat-faculty"
                                         style="font-size:9.5px;padding:2px 8px">Faculty</span>
-                                    <h4>Senior Faculty Appointments Announced Across All Departments</h4>
-                                    <div class="nsc-date"><i data-lucide="calendar"></i>Feb 10, 2028</div>
+                                    <h4>Building the Founding Faculty of KIMS</h4>
+                                    <div class="nsc-date"><i data-lucide="calendar"></i>Planned for 2028</div>
                                 </div>
                             </div>
                         </a>
@@ -1583,12 +168,9 @@
                                     alt="Research"></div>
                             <div class="nc-body">
                                 <span class="news-cat cat-research">Research</span>
-                                <h3>KIMS Launches Inaugural Research Cell for Student-led Medical Projects</h3>
-                                <p>The newly established Research &amp; Innovation Cell invites all undergraduate and
-                                    postgraduate students to apply for mentored research grants in the 2028 academic
-                                    year.
-                                </p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>March 10, 2028</span><span><i
+                                <h3>Student Research Cell Planned at KIMS</h3>
+                                <p>We plan to help students take part in medical research, guided by faculty mentors. Applications are not open yet.</p>
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>3 min read</span></div>
                                 <a href="research-cell.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1601,12 +183,11 @@
                                     src="https://images.unsplash.com/photo-1589330694653-ded6df03f754?q=80&w=1516&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                     alt="Hospital"></div>
                             <div class="nc-body">
-                                <span class="news-cat cat-achievement">Achievement</span>
-                                <h3>KIMS Teaching Hospital Receives NMC Certification for All Clinical Departments</h3>
-                                <p>A landmark moment for KIMS — the attached teaching hospital receives full NMC
-                                    certification across all 25 clinical departments ahead of the first batch joining.
+                                <span class="news-cat cat-achievement">Approvals</span>
+                                <h3>NMC Approval: What Students Should Know</h3>
+                                <p>Why National Medical Commission approval matters, what is assessed, and what to check before you apply.
                                 </p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>March 5, 2028</span><span><i
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>2 min read</span></div>
                                 <a href="nmc-certification.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1620,11 +201,9 @@
                                     alt="Library"></div>
                             <div class="nc-body">
                                 <span class="news-cat cat-infrastructure">Infrastructure</span>
-                                <h3>Digital Library Goes Live with 50,000+ E-Books and Journal Access</h3>
-                                <p>Students will now have round-the-clock access to PubMed, MEDLINE, Cochrane Library,
-                                    and
-                                    the complete NMC syllabus e-library from day one.</p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 28, 2028</span><span><i
+                                <h3>Digital Library Planned for KIMS Students</h3>
+                                <p>We are planning a library with printed books, e-books and journal access for our first batch of students.</p>
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>2 min read</span></div>
                                 <a href="digital-library.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1639,13 +218,9 @@
                             </div>
                             <div class="nc-body">
                                 <span class="news-cat cat-events">Event</span>
-                                <h3>Inaugural CME on Advances in Medicine 2028 — Call for Abstracts</h3>
-                                <p>KIMS's first Continuing Medical Education program invites faculty and clinicians to
-                                    submit
-                                    research abstracts. Topics include AI in diagnostics, minimally invasive surgery,
-                                    and
-                                    precision medicine.</p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 22, 2028</span><span><i
+                                <h3>First KIMS Medical Education Program Planned for 2028</h3>
+                                <p>Our first Continuing Medical Education program is being planned. Proposed topics include AI in diagnostics, minimally invasive surgery and precision medicine.</p>
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>2 min read</span></div>
                                 <a href="cme-abstracts.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1659,11 +234,9 @@
                                     alt="NEET"></div>
                             <div class="nc-body">
                                 <span class="news-cat cat-admissions">Admissions</span>
-                                <h3>NEET-UG 2028 Counselling Schedule Released — How KIMS Students Can Apply</h3>
-                                <p>A step-by-step guide for NEET-UG qualified students on applying to KIMS's MBBS program
-                                    —
-                                    including cutoffs, Karnataka state quota, and management quota seats.</p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 18, 2028</span><span><i
+                                <h3>NEET-UG Counselling: A Guide for 2028 Applicants</h3>
+                                <p>How NEET-UG counselling works, which documents to keep ready, and where to find official dates.</p>
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>4 min read</span></div>
                                 <a href="neet-counselling.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1677,13 +250,9 @@
                                     alt="Mentorship"></div>
                             <div class="nc-body">
                                 <span class="news-cat cat-faculty">Faculty</span>
-                                <h3>KIMS Launches Mentorship Program — Every Student Gets a Faculty Mentor</h3>
-                                <p>In a first for Karnataka medical colleges, KIMS assigns a dedicated faculty mentor to
-                                    each
-                                    student from day one — supporting academic, clinical, and personal growth throughout
-                                    the
-                                    MBBS journey.</p>
-                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 14, 2028</span><span><i
+                                <h3>Faculty Mentorship Planned for Every KIMS Student</h3>
+                                <p>We plan to give each student a faculty mentor for academic, clinical and personal support.</p>
+                                <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span><span><i
                                             data-lucide="clock"></i>3 min read</span></div>
                                 <a href="mentorship-program.html" class="read-more">Read More <i
                                         data-lucide="arrow-right"></i></a>
@@ -1697,14 +266,14 @@
             <div class="news-section" id="tab-events">
                 <div style="margin-bottom:32px" class="reveal">
                     <div class="sec-tag">Upcoming</div>
-                    <h2 class="sec-title">Events This Month</h2>
+                    <h2 class="sec-title">Events Planned for 2028</h2>
                 </div>
                 <div class="events-hero-grid reveal">
                     <div class="event-card">
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"
                                 alt="Inauguration">
-                            <div class="ec-date-badge"><strong>28</strong><span>Mar</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>Official College Inauguration &amp; White Coat Ceremony</h3>
@@ -1712,7 +281,7 @@
                                 White Coat Ceremony for all incoming students.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>KIMS Auditorium</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20Official%20College%20Inauguration%20%26%20White%20Coat%20Ceremony&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20Official%20College%20Inauguration%20%26%20White%20Coat%20Ceremony%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
                     </div>
@@ -1720,7 +289,7 @@
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1541844053589-346841d0b34c?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Orientation">
-                            <div class="ec-date-badge"><strong>05</strong><span>Apr</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>Student Orientation Week — Meet Your Mentors</h3>
@@ -1728,7 +297,7 @@
                                 eminent campus facilities.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>Main Campus, Bellary</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20Student%20Orientation%20Week%20-%20Meet%20Your%20Mentors&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20Student%20Orientation%20Week%20-%20Meet%20Your%20Mentors%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
                     </div>
@@ -1736,15 +305,14 @@
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="CME">
-                            <div class="ec-date-badge"><strong>12</strong><span>Apr</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>Inaugural CME — Advances in Modern Medicine 2028</h3>
-                            <p>A Continuing Medical Education event featuring eminent doctors and researchers from
-                                across Bengaluru, Karnataka.</p>
+                            <p>A Continuing Medical Education event featuring doctors and researchers from across Karnataka.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>Conference Hall, KIMS</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20Inaugural%20CME%20-%20Advances%20in%20Modern%20Medicine%202028&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20Inaugural%20CME%20-%20Advances%20in%20Modern%20Medicine%202028%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
                     </div>
@@ -1752,7 +320,7 @@
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1615461066159-fea0960485d5?q=80&w=1616&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Blood Donation">
-                            <div class="ec-date-badge"><strong>18</strong><span>Apr</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>Inaugural Blood Donation Camp — Community Outreach Drive</h3>
@@ -1760,7 +328,7 @@
                                 collaboration with the Red Cross Society of India.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>KIMS Campus Grounds</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20Inaugural%20Blood%20Donation%20Camp%20-%20Community%20Outreach%20Drive&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20Inaugural%20Blood%20Donation%20Camp%20-%20Community%20Outreach%20Drive%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
                     </div>
@@ -1768,7 +336,7 @@
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Research Day">
-                            <div class="ec-date-badge"><strong>25</strong><span>Apr</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>KIMS Research Day — Inaugural Student Paper Presentations</h3>
@@ -1776,7 +344,7 @@
                                 original research to the KIMS academic community.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>Seminar Hall, Block B</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20KIMS%20Research%20Day%20-%20Inaugural%20Student%20Paper%20Presentations&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20KIMS%20Research%20Day%20-%20Inaugural%20Student%20Paper%20Presentations%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
                     </div>
@@ -1784,76 +352,16 @@
                         <div class="ec-img">
                             <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=1607&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Sports">
-                            <div class="ec-date-badge"><strong>30</strong><span>Apr</span></div>
+                            <div class="ec-date-badge"><strong>2028</strong><span>Planned</span></div>
                         </div>
                         <div class="ec-body">
                             <h3>Inaugural KIMS Sports Day — Inter-Batch Games</h3>
                             <p>Cricket, football, badminton, chess, and more — the first ever Sports Day at KIMS bringing all students together.</p>
                             <div class="ec-footer">
                                 <div class="ec-location"><i data-lucide="map-pin"></i>KIMS Sports Ground</div>
-                                <a class="ec-register"><i data-lucide="calendar-plus"></i>Register</a>
+                                <a class="ec-register" href="mailto:info@kimsbellary.com?subject=Event%20Registration%20-%20Inaugural%20KIMS%20Sports%20Day%20-%20Inter-Batch%20Games&amp;body=Hello%20KIMS%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20my%20interest%20in%3A%20Inaugural%20KIMS%20Sports%20Day%20-%20Inter-Batch%20Games%0D%0A%0D%0AName%3A%20%0D%0APhone%3A%20%0D%0A"><i data-lucide="calendar-plus"></i>Register</a>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ═══ PAST EVENTS TAB ═══ -->
-            <div class="news-section" id="tab-past">
-                <div style="margin-bottom:32px" class="reveal">
-                    <div class="sec-tag">Archive</div>
-                    <h2 class="sec-title">Past Events</h2>
-                    <p class="sec-sub">A record of every event, milestone, and occasion that has shaped KIMS's journey so
-                        far.</p>
-                </div>
-                <div class="past-events-list reveal">
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>01</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>Grand Inauguration of KIMS Campus &amp; Teaching Hospital</h4>
-                            <p>KIMS Auditorium · All-day event · 500+ attendees</p>
-                        </div><span class="pei-tag completed">Completed</span>
-                    </div>
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>05</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>NMC Inspection &amp; Verification — Final Round</h4>
-                            <p>KIMS Campus · Regulatory inspection visit</p>
-                        </div><span class="pei-tag completed">Completed</span>
-                    </div>
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>10</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>Faculty Induction &amp; Orientation Program 2028</h4>
-                            <p>Conference Hall, Block A · 80 faculty members</p>
-                        </div><span class="pei-tag completed">Completed</span>
-                    </div>
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>15</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>Admissions Launch — Press Conference &amp; Media Day</h4>
-                            <p>KIMS Administrative Block · Media representatives across Karnataka</p>
-                        </div><span class="pei-tag completed">Completed</span>
-                    </div>
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>20</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>Community Health Camp — Bellary</h4>
-                            <p>Bellary Community Ground · Free OPD for 50+ villagers</p>
-                        </div><span class="pei-tag completed">Completed</span>
-                    </div>
-                    <div class="past-event-item">
-                        <div class="pei-date"><strong>22</strong><span>Mar</span></div>
-                        <div class="pei-divider"></div>
-                        <div class="pei-body">
-                            <h4>Library Inauguration &amp; Digital Resource Launch</h4>
-                            <p>KIMS Central Library, Block C · Faculty &amp; Staff</p>
-                        </div><span class="pei-tag completed">Completed</span>
                     </div>
                 </div>
             </div>
@@ -1870,23 +378,22 @@
                     <div class="notice-item">
                         <div class="notice-icon pdf"><i data-lucide="file-text"></i></div>
                         <div class="notice-body">
-                            <h4>MBBS 2028 Admission Notification — Seats, Eligibility &amp; Dates</h4><span>March 15,
-                                2028 · Admissions Office</span>
-                        </div><span class="notice-new">New</span>
+                            <h4>MBBS 2028 Admission Notification — Seats, Eligibility &amp; Dates</h4><span>To be published · Admissions Office</span>
+                        </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
                     </div>
                     <div class="notice-item">
                         <div class="notice-icon info"><i data-lucide="info"></i></div>
                         <div class="notice-body">
-                            <h4>Fee Structure for All Programs — Academic Year 2028–29</h4><span>March 12, 2028 ·
+                            <h4>Fee Structure for All Programs — Academic Year 2028–29</h4><span>To be published ·
                                 Finance Department</span>
-                        </div><span class="notice-new">New</span>
+                        </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
                     </div>
                     <div class="notice-item">
                         <div class="notice-icon pdf"><i data-lucide="file-text"></i></div>
                         <div class="notice-body">
-                            <h4>Academic Calendar 2028–29 — Important Dates &amp; Schedule</h4><span>March 10, 2028 ·
+                            <h4>Academic Calendar 2028–29 — Important Dates &amp; Schedule</h4><span>To be published ·
                                 Academic Office</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1894,7 +401,7 @@
                     <div class="notice-item">
                         <div class="notice-icon alert"><i data-lucide="triangle-alert"></i></div>
                         <div class="notice-body">
-                            <h4>Anti-Ragging Policy &amp; Student Code of Conduct 2028</h4><span>March 8, 2028 · Student
+                            <h4>Anti-Ragging Policy &amp; Student Code of Conduct 2028</h4><span>To be published · Student
                                 Affairs</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1902,15 +409,14 @@
                     <div class="notice-item">
                         <div class="notice-icon info"><i data-lucide="info"></i></div>
                         <div class="notice-body">
-                            <h4>Hostel Allotment Process &amp; Facilities — Boys &amp; Girls Blocks</h4><span>March 5,
-                                2028 · Hostel Office</span>
+                            <h4>Hostel Allotment Process &amp; Facilities — Boys &amp; Girls Blocks</h4><span>To be published · Hostel Office</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
                     </div>
                     <div class="notice-item">
                         <div class="notice-icon pdf"><i data-lucide="file-text"></i></div>
                         <div class="notice-body">
-                            <h4>PG Admission Brochure 2028 — MD / MS / DM / MCh</h4><span>March 4, 2028 · Admissions
+                            <h4>PG Admission Brochure 2028 — MD / MS / DM / MCh</h4><span>To be published · Admissions
                                 Office</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1918,7 +424,7 @@
                     <div class="notice-item">
                         <div class="notice-icon info"><i data-lucide="info"></i></div>
                         <div class="notice-body">
-                            <h4>Scholarship &amp; Fee Concession Policy for Meritorious Students</h4><span>March 2, 2028
+                            <h4>Scholarship &amp; Fee Concession Policy for Meritorious Students</h4><span>To be published
                                 · Finance Department</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1926,7 +432,7 @@
                     <div class="notice-item">
                         <div class="notice-icon pdf"><i data-lucide="file-text"></i></div>
                         <div class="notice-body">
-                            <h4>Library Card Application &amp; E-Resource Access Guide</h4><span>April 2, 2028 · Central
+                            <h4>Library Card Application &amp; E-Resource Access Guide</h4><span>To be published · Central
                                 Library</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1934,7 +440,7 @@
                     <div class="notice-item">
                         <div class="notice-icon alert"><i data-lucide="triangle-alert"></i></div>
                         <div class="notice-body">
-                            <h4>Ragging Helpline &amp; UGC Anti-Ragging Portal — Student Advisory</h4><span>Feb 28, 2028
+                            <h4>Ragging Helpline &amp; UGC Anti-Ragging Portal — Student Advisory</h4><span>To be published
                                 · Student Affairs</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1942,7 +448,7 @@
                     <div class="notice-item">
                         <div class="notice-icon pdf"><i data-lucide="file-text"></i></div>
                         <div class="notice-body">
-                            <h4>MBBS Curriculum &amp; Syllabus — CBME Framework 2028</h4><span>Feb 25, 2028 · Academic
+                            <h4>MBBS Curriculum &amp; Syllabus — CBME Framework 2028</h4><span>To be published · Academic
                                 Office</span>
                         </div>
                         <div class="notice-dl"><i data-lucide="download"></i></div>
@@ -1956,14 +462,17 @@
     <!-- NEWSLETTER -->
     <div class="newsletter-bg">
         <div class="newsletter-inner reveal">
-            <div class="sec-tag" style="justify-content:center;color:var(--gold2)">Stay Updated</div>
+            <div class="sec-tag" style="justify-content:center;color:var(--sky)">Stay Updated</div>
             <h2>Never Miss an Update from KIMS</h2>
             <p>Subscribe to our newsletter for the latest news, events, and admission notifications delivered straight
                 to your inbox.</p>
-            <div class="newsletter-form">
-                <input type="email" placeholder="Enter your email address">
-                <button>Subscribe</button>
-            </div>
+            <form id="newsletter-form" action="https://formspree.io/f/moewnrba" method="POST" class="newsletter-form" data-enquiry="Newsletter Subscription">
+                <input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input data-fs-field type="email" name="email" aria-label="Email address" placeholder="Enter your email address" required>
+                <button type="submit" data-fs-submit-btn>Subscribe</button>
+                        <span data-fs-error="email"></span><div data-fs-success role="status">Thank you! We have received your request.</div>
+                        <div data-fs-error role="alert"></div>
+                    </form>
         </div>
     </div>
 
@@ -1971,7 +480,7 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-about">
-                <div class="footer-logo"><a href="index.html"><img src="./kims-logo-footer.png" alt="KIMS"></a></div>
+                <div class="footer-logo"><a href="index.html"><img src="assets/images/kims-logo-white.svg" alt="KIMS"></a></div>
                 <p>A brand new world-class medical institution at KIMS Campus, Bellary, Karnataka — committed to
                     shaping compassionate, skilled, and ethical doctors.</p>
                 <div class="footer-social">
@@ -2076,36 +585,8 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <style>
-        .wa-float {
-            position: fixed;
-            bottom: 86px;
-            right: 24px;
-            width: 50px;
-            height: 50px;
-            background: #25D366;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 30px;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-            z-index: 9999;
-            transition: all 0.3s ease;
-        }
-
-
-        @media (max-width: 768px) {
-.wa-float {
-        width: 50px;
-        height: 50px;
-        bottom: 86px;
-        right: 24px;
-        font-size: 28px;
-    }       }
-    </style>
+    <script src="assets/js/enquiry.js"></script>
+    <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
 </body>
 
 </html>

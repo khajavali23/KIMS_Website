@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="assets/images/kims-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | KIMS</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/thank-you.css">
+    <script src="assets/js/page-animation.js"></script>
+</head>
+
+<body>
+    <!-- EMBLEM SCREEN (opening and page change) -->
+    <div class="intro-screen" aria-hidden="true">
+        <div class="intro-emblem">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>
+            <img src="assets/images/kims-emblem.svg" alt="">
+        </div>
+        <div class="intro-text">Where <em>Knowledge</em> Meets Compassion</div>
+    </div>
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="assets/images/kims-logo.svg"
+                    alt="KIMS Logo"></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="https://mnrmedicalcollege.com/" target="_blank"
+                        rel="noopener">Hospital <i data-lucide="external-link"
+                            style="width:12px;height:12px;opacity:.6"></i></a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <button onclick="toggleMore(this)">More <i data-lucide="chevron-down"></i></button>
+                    <div class="dropdown">
+                        <a href="faculty.html"><i data-lucide="user-circle"></i>Faculty &amp; Staff</a>
+                        <a href="students.html"><i data-lucide="graduation-cap"></i>Student Zone</a>
+                        <a href="news-and-events.html"><i data-lucide="newspaper"></i>News &amp; Events</a>
+                        <a href="gallery.html"><i data-lucide="image"></i>Gallery</a>
+                    </div>
+                </li>
+                <li><a href="admissions.html" class="nav-cta">Apply Now</a></li>
+            </ul>
+            <button class="hamburger" id="ham" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html"><i data-lucide="home"></i>Home</a>
+        <a href="about.html"><i data-lucide="info"></i>About Us</a>
+        <a href="academics.html"><i data-lucide="book-open"></i>Academics</a>
+        <a href="https://mnrmedicalcollege.com/" target="_blank"><i
+                data-lucide="heart-pulse"></i>Hospital ↗</a>
+        <a href="admissions.html"><i data-lucide="file-text"></i>Admissions</a>
+        <a href="faculty.html"><i data-lucide="users"></i>Faculty</a>
+        <a href="students.html"><i data-lucide="graduation-cap"></i>Student Zone</a>
+        <a href="news-and-events.html"><i data-lucide="newspaper"></i>News &amp; Events</a>
+        <a href="contact.html"><i data-lucide="phone"></i>Contact</a>
+    </div>
+
+    <main class="thanks">
+        <div class="thanks-card">
+            <div class="thanks-tick" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="46" />
+                    <path d="M30 52 L44 66 L71 37" />
+                </svg>
+            </div>
+            <h1>Thank <em>You!</em></h1>
+            <p>We have received your details. Our team at KIMS will contact you soon.</p>
+            <p class="thanks-mail">Need to add something? Email us at <a href="mailto:info@kimsbellary.com">info@kimsbellary.com</a></p>
+            <div class="thanks-btns">
+                <a href="index.html" class="btn-navy"><i data-lucide="home"></i>Back to Home</a>
+                <a href="academics.html" class="btn-outline"><i data-lucide="graduation-cap"></i>Explore Programs</a>
+            </div>
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo"><a href="index.html"><img src="assets/images/kims-logo-white.svg" alt="KIMS"></a></div>
+                <p>A brand new world-class medical institution at KIMS Campus, Bellary, Karnataka.</p>
+                <div class="footer-social"><a href="#" class="soc"><i class="fa-brands fa-facebook-f"></i></a><a
+                        href="#" class="soc"><i class="fa-brands fa-instagram"></i></a><a href="#" class="soc"><i
+                            class="fa-brands fa-linkedin-in"></i></a><a href="#" class="soc"><i
+                            class="fa-brands fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="academics.html#mbbs"><i data-lucide="chevron-right"></i>MBBS</a></li>
+                    <li><a href="academics.html#pg"><i data-lucide="chevron-right"></i>MD / MS</a></li>
+                    <li><a href="academics.html#diploma"><i data-lucide="chevron-right"></i>PG Diploma</a></li>
+                    <li><a href="academics.html#superspeciality"><i data-lucide="chevron-right"></i>DM / MCh</a></li>
+                    <li><a href="academics.html#allied"><i data-lucide="chevron-right"></i>BMLT / DMLT</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i data-lucide="chevron-right"></i>About Us</a></li>
+                    <li><a href="admissions.html"><i data-lucide="chevron-right"></i>Admissions</a></li>
+                    <li><a href="faculty.html"><i data-lucide="chevron-right"></i>Faculty</a></li>
+                    <li><a href="students.html"><i data-lucide="chevron-right"></i>Student Zone</a></li>
+                    <li><a href="https://mnrmedicalcollege.com/" target="_blank"><i
+                                data-lucide="chevron-right"></i>KIMS Hospital ↗</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <div class="footer-contact-item"><i data-lucide="map-pin"></i><a
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Bellary%2C+Karnataka%2C+India">
+                        KIMS Campus, Bellary, Karnataka, India
+                    </a></div>
+                <div class="footer-contact-item"><i data-lucide="phone"></i><a href="tel:+919876543210">+91 98765
+                        43210</a></div>
+                <div class="footer-contact-item"><i data-lucide="mail"></i><a
+                        href="mailto:info@kimsbellary.com">info@kimsbellary.com</a></div>
+                <div class="footer-contact-item"><i data-lucide="clock"></i><span>Mon – Sat: 9:00 AM – 5:00 PM</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>©
+                <script>document.write(new Date().getFullYear())</script> KIMS. All rights reserved.
+            </span><span>Designed and developed by <a href="https://thinkb.agency/" target="_blank">thinkB</a></span>
+        </div>
+    </footer>
+    <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i data-lucide="arrow-up"></i></button>
+    <script>
+        lucide.createIcons();
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', scrollY > 10); document.getElementById('btt').classList.toggle('show', scrollY > 320) });
+        function toggleMobile() { document.getElementById('ham').classList.toggle('open'); document.getElementById('mobileNav').classList.toggle('open') }
+        document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click', () => { document.getElementById('ham').classList.remove('open'); document.getElementById('mobileNav').classList.remove('open') }));
+        function toggleMore(btn) { const li = btn.closest('li'); const isOpen = li.classList.contains('open'); document.querySelectorAll('.nav-links>li').forEach(l => l.classList.remove('open')); if (!isOpen) li.classList.add('open'); if (!isOpen) { setTimeout(() => { document.addEventListener('click', function h(e) { if (!li.contains(e.target)) { li.classList.remove('open'); document.removeEventListener('click', h) } }) }, 10) } }
+        const revObs = new IntersectionObserver((e) => { e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); revObs.unobserve(x.target) } }) }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => revObs.observe(el));
+    </script>
+
+    <a href="https://wa.me/919876543210?text=Hello%20KIMS,%20I%20need%20assistance." class="wa-float"
+        target="_blank" aria-label="WhatsApp Chat">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>  
+
+</html>

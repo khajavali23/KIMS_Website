@@ -2,1177 +2,30 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/png" href="kims-favicon.png">
+    <link rel="icon" type="image/png" href="assets/images/kims-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KIMS Officially Opens Admissions for Inaugural 202 | KIMS</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
-        rel="stylesheet">
+    <title>Admissions for the First KIMS Batch in 2028 | KIMS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <style>
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: #1e293b;
-            background: #fff;
-            overflow-x: hidden
-        }
-
-        img {
-            max-width: 100%;
-            display: block
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit
-        }
-
-        ul {
-            list-style: none
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer
-        }
-
-        :root {
-            --navy: #0d1f3c;
-            --navy2: #112240;
-            --navy3: #1a3a6e;
-            --blue: #1a56db;
-            --gold: #c8922a;
-            --gold2: #f0b429;
-            --off: #f0f5fa;
-            --off2: #f1f5f9;
-            --gray: #64748b;
-            --light: #e2e8f0;
-            --radius: 12px;
-            --shadow: 0 4px 24px rgba(13, 31, 60, .10);
-            --shadow-lg: 0 12px 48px rgba(13, 31, 60, .18)
-        }
-
-        /* NAV */
-        #navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: #fff;
-            border-bottom: 1px solid var(--light);
-            transition: box-shadow .3s
-        }
-
-        #navbar.scrolled {
-            box-shadow: 0 4px 32px rgba(0, 0, 0, .12)
-        }
-
-        .nav-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 32px
-        }
-
-        .nav-logo img {
-            width: 80px;
-            object-fit: contain
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2px
-        }
-
-        .nav-links>li {
-            position: relative
-        }
-
-        .nav-links>li>a,
-        .nav-links>li>button {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 8px 13px;
-            border-radius: 7px;
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--navy);
-            background: none;
-            border: none;
-            transition: color .2s, background .2s;
-            white-space: nowrap
-        }
-
-        .nav-links>li>a:hover,
-        .nav-links>li>button:hover {
-            color: var(--gold2);
-        }
-
-        .nav-links>li>a [data-lucide],
-        .nav-links>li>button [data-lucide] {
-            width: 13px;
-            height: 13px;
-            transition: transform .25s;
-            flex-shrink: 0
-        }
-
-        .nav-links>li.open>button [data-lucide="chevron-down"] {
-            transform: rotate(180deg)
-        }
-
-        .dropdown {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(-6px);
-            background: var(--navy);
-            border: 1px solid rgba(255, 255, 255, .1);
-            border-radius: var(--radius);
-            padding: 6px;
-            min-width: 215px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .22s, transform .22s;
-            box-shadow: var(--shadow-lg)
-        }
-
-        .nav-links>li.open .dropdown {
-            opacity: 1;
-            pointer-events: all;
-            transform: translateX(-50%) translateY(0)
-        }
-
-        .dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            border-radius: 7px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, .75);
-            transition: background .18s, color .18s
-        }
-
-        .dropdown a:hover {
-            background: rgba(255, 255, 255, .09);
-            color: #fff
-        }
-
-        .dropdown a [data-lucide] {
-            width: 14px;
-            height: 14px;
-            color: var(--gold2);
-            flex-shrink: 0
-        }
-
-        .dropdown-divider {
-            height: 1px;
-            background: rgba(255, 255, 255, .07);
-            margin: 4px 8px
-        }
-
-        .nav-cta {
-            background: var(--gold2) !important;
-            color: var(--navy) !important;
-            padding: 9px 20px !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            font-size: 13px !important;
-            margin-left: 8px
-        }
-
-        .nav-cta:hover {
-            background: var(--gold) !important;
-            transform: translateY(-1px) !important
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            padding: 8px;
-            border: none;
-            background: none
-        }
-
-        .hamburger span {
-            width: 22px;
-            height: 2px;
-            background: var(--navy);
-            border-radius: 2px;
-            transition: .3s;
-            display: block
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg)
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg)
-        }
-
-        .mobile-nav {
-            position: fixed;
-            top: 58px;
-            left: 0;
-            width: 100%;
-            background: var(--navy);
-            z-index: 998;
-            padding: 24px 0 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height .4s cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .mobile-nav.open {
-            max-height: 600px
-        }
-
-        .mobile-nav a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 32px;
-            font-size: 15px;
-            color: rgba(255, 255, 255, .78);
-            border-bottom: 1px solid rgba(255, 255, 255, .05);
-            transition: color .2s, padding-left .2s
-        }
-
-        .mobile-nav a [data-lucide] {
-            width: 15px;
-            height: 15px;
-            color: var(--gold2)
-        }
-
-        .mobile-nav a:hover {
-            color: var(--gold2);
-            padding-left: 40px
-        }
-
-        /* ARTICLE HERO */
-        .article-hero {
-            padding-top: 80px;
-            background: var(--navy);
-            position: relative;
-            overflow: hidden
-        }
-
-        .article-hero-img {
-            width: 100%;
-            height: 480px;
-            object-fit: cover;
-            opacity: .35
-        }
-
-        .article-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, var(--navy) 10%, rgba(13, 31, 60, .6) 60%, rgba(13, 31, 60, .3) 100%)
-        }
-
-        .article-hero-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 52px 0 0;
-            z-index: 2
-        }
-
-        .article-hero-content .container {
-            max-width: 860px
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, .4);
-            margin-bottom: 20px;
-            flex-wrap: wrap
-        }
-
-        .breadcrumb a {
-            color: rgba(255, 255, 255, .4);
-            transition: color .2s
-        }
-
-        .breadcrumb a:hover {
-            color: var(--gold2)
-        }
-
-        .breadcrumb [data-lucide] {
-            width: 12px;
-            height: 12px;
-            flex-shrink: 0
-        }
-
-        .news-cat {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            padding: 5px 14px;
-            border-radius: 20px;
-            margin-bottom: 18px
-        }
-
-        .cat-research {
-            background: rgba(124, 58, 237, .9);
-            color: #fff
-        }
-
-        .cat-achievement {
-            background: rgba(220, 38, 38, .9);
-            color: #fff
-        }
-
-        .cat-infrastructure {
-            background: rgba(14, 165, 233, .9);
-            color: #fff
-        }
-
-        .cat-events {
-            background: rgba(200, 146, 42, .9);
-            color: #fff
-        }
-
-        .cat-admissions {
-            background: rgba(26, 86, 219, .9);
-            color: #fff
-        }
-
-        .cat-faculty {
-            background: rgba(5, 150, 105, .9);
-            color: #fff
-        }
-
-        .article-hero-content h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(28px, 4vw, 52px);
-            font-weight: 900;
-            color: #fff;
-            line-height: 1.15;
-            margin-bottom: 24px
-        }
-
-        .article-meta-row {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding-bottom: 36px;
-            border-bottom: 1px solid rgba(255, 255, 255, .1)
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, .5)
-        }
-
-        .meta-item [data-lucide] {
-            width: 14px;
-            height: 14px
-        }
-
-        .meta-author {
-            display: flex;
-            align-items: center;
-            gap: 10px
-        }
-
-        .meta-author img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, .2)
-        }
-
-        .meta-author span {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .6);
-            font-weight: 500
-        }
-
-        /* ARTICLE BODY */
-        .article-layout {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 32px;
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 60px;
-            align-items: start;
-            padding-top: 64px;
-            padding-bottom: 96px
-        }
-
-        .article-body {}
-
-        .article-body h2 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--navy);
-            margin: 36px 0 14px;
-            line-height: 1.3
-        }
-
-        .article-body h3 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--navy);
-            margin: 28px 0 12px
-        }
-
-        .article-body p {
-            font-size: 16px;
-            color: #374151;
-            line-height: 1.85;
-            margin-bottom: 20px
-        }
-
-        .article-body ul,
-        .article-body ol {
-            margin: 0 0 20px 0;
-            padding-left: 0
-        }
-
-        .article-body ul li,
-        .article-body ol li {
-            font-size: 15.5px;
-            color: #374151;
-            line-height: 1.75;
-            padding: 6px 0 6px 24px;
-            position: relative
-        }
-
-        .article-body ul li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 15px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--gold)
-        }
-
-        .article-body ol {
-            counter-reset: ol-counter
-        }
-
-        .article-body ol li {
-            counter-increment: ol-counter
-        }
-
-        .article-body ol li::before {
-            content: counter(ol-counter)'.';
-            position: absolute;
-            left: 0;
-            top: 6px;
-            font-weight: 700;
-            color: var(--blue);
-            font-size: 14px
-        }
-
-        .article-body .lead {
-            font-size: 18px;
-            color: var(--navy);
-            font-weight: 500;
-            line-height: 1.75;
-            margin-bottom: 28px;
-            border-left: 4px solid var(--gold);
-            padding-left: 20px
-        }
-
-        .article-body blockquote {
-            background: var(--off);
-            border-left: 4px solid var(--blue);
-            border-radius: 0 12px 12px 0;
-            padding: 22px 24px;
-            margin: 28px 0;
-            font-family: 'Poppins', sans-serif;
-            font-size: 19px;
-            font-style: italic;
-            color: var(--navy);
-            line-height: 1.6
-        }
-
-        .article-body blockquote cite {
-            display: block;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            font-style: normal;
-            color: var(--gray);
-            margin-top: 10px;
-            font-weight: 600
-        }
-
-        .article-body .highlight-box {
-            background: linear-gradient(135deg, #eff6ff, #f0f9ff);
-            border: 1px solid #bae6fd;
-            border-radius: 14px;
-            padding: 24px 26px;
-            margin: 28px 0
-        }
-
-        .article-body .highlight-box h4 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--blue);
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            margin-bottom: 10px
-        }
-
-        .article-body .highlight-box p {
-            margin-bottom: 0;
-            font-size: 14.5px;
-            color: var(--navy)
-        }
-
-        .article-body .article-img {
-            border-radius: 16px;
-            overflow: hidden;
-            margin: 32px 0
-        }
-
-        .article-body .article-img img {
-            width: 100%;
-            height: 340px;
-            object-fit: cover
-        }
-
-        .article-body .article-img figcaption {
-            font-size: 12.5px;
-            color: var(--gray);
-            text-align: center;
-            margin-top: 10px;
-            font-style: italic
-        }
-
-        .article-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 36px;
-            padding-top: 28px;
-            border-top: 1px solid var(--light)
-        }
-
-        .tag {
-            font-size: 12.5px;
-            font-weight: 500;
-            background: var(--off2);
-            color: var(--navy);
-            padding: 5px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--light);
-            transition: all .2s
-        }
-
-        .tag:hover {
-            background: var(--navy);
-            color: #fff;
-            border-color: var(--navy)
-        }
-
-        .share-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 24px
-        }
-
-        .share-row span {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--navy)
-        }
-
-        .share-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            border: 1.5px solid var(--light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            transition: all .2s
-        }
-
-        .share-btn:hover {
-            background: var(--navy);
-            color: #fff;
-            border-color: var(--navy)
-        }
-
-        .share-btn [data-lucide] {
-            width: 15px;
-            height: 15px
-        }
-
-        /* SIDEBAR */
-        .article-sidebar {
-            position: sticky;
-            top: 100px
-        }
-
-        .sidebar-card {
-            background: #fff;
-            border: 1px solid var(--light);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 24px
-        }
-
-        .sidebar-card h4 {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 18px
-        }
-
-        .sidebar-related-item {
-            display: flex;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--off2);
-            cursor: pointer;
-            transition: opacity .2s
-        }
-
-        .sidebar-related-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0
-        }
-
-        .sidebar-related-item:hover {
-            opacity: .75
-        }
-
-        .sri-img {
-            width: 60px;
-            height: 52px;
-            border-radius: 8px;
-            overflow: hidden;
-            flex-shrink: 0
-        }
-
-        .sri-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover
-        }
-
-        .sri-body h5 {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--navy);
-            line-height: 1.4;
-            margin-bottom: 4px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden
-        }
-
-        .sri-body span {
-            font-size: 11.5px;
-            color: var(--gray)
-        }
-
-        .quick-facts li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 0;
-            border-bottom: 1px solid var(--off2);
-            font-size: 13.5px
-        }
-
-        .quick-facts li:last-child {
-            border-bottom: none
-        }
-
-        .quick-facts li [data-lucide] {
-            width: 15px;
-            height: 15px;
-            color: var(--blue);
-            flex-shrink: 0;
-            margin-top: 2px
-        }
-
-        .quick-facts li strong {
-            color: var(--navy);
-            min-width: 80px;
-            flex-shrink: 0
-        }
-
-        .quick-facts li span {
-            color: var(--gray)
-        }
-
-        .apply-cta {
-            background: var(--navy);
-            border-radius: 14px;
-            padding: 24px;
-            text-align: center
-        }
-
-        .apply-cta h4 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 18px;
-            color: #fff;
-            margin-bottom: 8px
-        }
-
-        .apply-cta p {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .5);
-            margin-bottom: 18px;
-            line-height: 1.6
-        }
-
-        .apply-cta a {
-            display: block;
-            background: var(--gold2);
-            color: var(--navy);
-            padding: 12px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 700;
-            transition: background .2s
-        }
-
-        .apply-cta a:hover {
-            background: var(--gold)
-        }
-
-        /* RELATED ARTICLES */
-        .related-section {
-            background: var(--off);
-            padding: 80px 0
-        }
-
-        .container {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 32px
-        }
-
-        .sec-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 14px
-        }
-
-        .sec-tag::before {
-            content: '';
-            width: 26px;
-            height: 2px;
-            background: var(--gold);
-            border-radius: 2px
-        }
-
-        .sec-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(24px, 3vw, 36px);
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1.2;
-            margin-bottom: 32px
-        }
-
-        .related-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px
-        }
-
-        .news-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--light);
-            cursor: pointer;
-            transition: transform .28s, box-shadow .28s;
-            text-decoration: none;
-            display: block;
-            color: inherit
-        }
-
-        .nc-img {
-            height: 200px;
-            overflow: hidden
-        }
-
-        .nc-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s
-        }
-
-        .news-card:hover .nc-img img {
-            transform: scale(1.06)
-        }
-
-        .nc-body {
-            padding: 20px
-        }
-
-        .nc-body h3 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1.35;
-            margin-bottom: 8px;
-            margin-top: 8px
-        }
-
-        .nc-meta {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 12px;
-            color: var(--gray);
-            margin-top: 10px
-        }
-
-        .nc-meta span {
-            display: flex;
-            align-items: center;
-            gap: 4px
-        }
-
-        .nc-meta [data-lucide] {
-            width: 12px;
-            height: 12px
-        }
-
-        .read-more-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--blue);
-            margin-top: 10px;
-            transition: gap .2s
-        }
-
-        .read-more-link:hover {
-            gap: 8px
-        }
-
-        .read-more-link [data-lucide] {
-            width: 13px;
-            height: 13px
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--navy);
-            padding: 72px 0 0
-        }
-
-        .footer-grid {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 32px;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 52px
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px
-        }
-
-        .footer-logo img {
-            width: 80px;
-             
-        }
-
-        .footer-about p {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .45);
-            line-height: 1.75;
-            margin-bottom: 20px;
-            max-width: 290px
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 8px
-        }
-
-        .soc {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, .07);
-            border: 1px solid rgba(255, 255, 255, .1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255, 255, 255, .55);
-            transition: background .2s, color .2s
-        }
-
-        .soc:hover {
-            background: var(--gold);
-            color: var(--navy)
-        }
-
-        .footer-col h4 {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--gold2);
-            margin-bottom: 20px
-        }
-
-        .footer-col ul li {
-            margin-bottom: 9px
-        }
-
-        .footer-col ul li a {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .48);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: color .2s, padding-left .2s
-        }
-
-        .footer-col ul li a:hover {
-            color: #fff;
-            padding-left: 4px
-        }
-
-        .footer-col ul li a [data-lucide] {
-            width: 12px;
-            height: 12px;
-            opacity: .6
-        }
-
-        .footer-contact-item {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-            align-items: flex-start
-        }
-
-        .footer-contact-item [data-lucide] {
-            width: 14px;
-            height: 14px;
-            color: var(--gold2);
-            flex-shrink: 0;
-            margin-top: 2px
-        }
-
-        .footer-contact-item span,
-        .footer-contact-item a {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, .48);
-            line-height: 1.55;
-            transition: color .2s
-        }
-
-        .footer-contact-item a:hover {
-            color: #fff
-        }
-
-        .footer-bottom {
-            max-width: 1320px;
-            margin: 52px auto 0;
-            padding: 20px 32px;
-            border-top: 1px solid rgba(255, 255, 255, .07);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, .3);
-            flex-wrap: wrap;
-            gap: 10px
-        }
-
-        .footer-bottom a {
-            color: var(--gold2)
-        }
-
-        #btt {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            z-index: 900;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--navy3);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, .15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(10px);
-            transition: opacity .3s, transform .3s
-        }
-
-        #btt.show {
-            opacity: 1;
-            pointer-events: all;
-            transform: translateY(0)
-        }
-
-        #btt:hover {
-            background: var(--gold2)
-        }
-
-        #btt [data-lucide] {
-            width: 18px;
-            height: 18px
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity .7s, transform .7s
-        }
-
-        .reveal.in {
-            opacity: 1;
-            transform: translateY(0)
-        }
-
-        @media(max-width:1100px) {
-            .article-layout {
-                grid-template-columns: 1fr;
-                gap: 40px
-            }
-
-            .article-sidebar {
-                position: static
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 36px
-            }
-        }
-
-                @media(max-width:900px) {
-            .nav-logo img {
-                width: 80px;
-            }
-
-            .footer-logo img {
-                width: 160px;
-            }
-
-            .nav-links {
-                display: none
-            }
-
-            .hamburger {
-                display: flex
-            }
-
-            .related-grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .article-hero-img {
-                height: 340px
-            }
-        }
-
-        @media(max-width:640px) {
-            .footer-grid {
-                grid-template-columns: 1fr
-            }
-
-            .container {
-                padding: 0 20px
-            }
-
-            .nav-inner {
-                padding: 12px 20px
-            }
-
-            .article-layout {
-                padding: 0 20px;
-                padding-top: 48px;
-                padding-bottom: 64px
-            }
-
-            .related-grid {
-                grid-template-columns: 1fr
-            }
-
-            .article-hero-img {
-                height: 260px
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/admissions-open.css">
+    <script src="assets/js/page-animation.js"></script>
 </head>
 
 <body>
+    <!-- EMBLEM SCREEN (opening and page change) -->
+    <div class="intro-screen" aria-hidden="true">
+        <div class="intro-emblem">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>
+            <img src="assets/images/kims-emblem.svg" alt="">
+        </div>
+        <div class="intro-text">Where <em>Knowledge</em> Meets Compassion</div>
+    </div>
 
     <nav id="navbar">
-        <div class="nav-inner"><a href="index.html" class="nav-logo"><img src="./kims-logo.png"
+        <div class="nav-inner"><a href="index.html" class="nav-logo"><img src="assets/images/kims-logo.svg"
                     alt="KIMS Logo"></a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -1213,14 +66,11 @@
             <div class="container" style="max-width:860px">
                 <div class="breadcrumb"><a href="index.html">Home</a><i data-lucide="chevron-right"></i><a
                         href="news-and-events.html">News &amp; Events</a><i
-                        data-lucide="chevron-right"></i><span>Admissions Open
-                        2028</span></div><span class="news-cat cat-admissions">Admissions</span>
-                <h1>KIMS Officially Opens Admissions for Inaugural 2028 Batch</h1>
+                        data-lucide="chevron-right"></i><span>Admissions 2028</span></div><span class="news-cat cat-admissions">Admissions</span>
+                <h1>Admissions for the First KIMS Batch in 2028</h1>
                 <div class="article-meta-row">
-                    <div class="meta-author"><img
-                            src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=100&q=80"
-                            alt=""><span>By Dr. Meera Nair</span></div>
-                    <div class="meta-item"><i data-lucide="calendar"></i>March 15, 2028</div>
+                    <div class="meta-author"><img src="assets/images/kims-icon.png" alt=""><span>By KIMS</span></div>
+                    <div class="meta-item"><i data-lucide="calendar"></i>Planned for 2028</div>
                     <div class="meta-item"><i data-lucide="clock"></i>3 min read</div>
                 </div>
             </div>
@@ -1229,80 +79,46 @@
 
     <div class="article-layout">
         <article class="article-body">
-            <p class="lead">It's official — KIMS has opened applications for its historic inaugural batch
-                for the academic year 2028–29. MBBS, MD, MS, DM, MCh, and allied health programs are all accepting
-                applications simultaneously, making KIMS the first institution in Karnataka to launch its full academic
-                portfolio from day one.</p>
-            <p>KIMS has officially launched admissions for its 2028–29 academic year, marking a defining
-                moment in the history of medical education in Karnataka. For the first time, an institution has made
-                seats available across every level of medical training simultaneously — from MBBS to super-speciality DM
-                and MCh programs — on the very day it opens its doors.</p>
+            <p class="lead">KIMS plans to welcome its first students in 2028. This page explains which programs we are planning and how to prepare.</p>
 
-            <h2>Programs Now Accepting Applications</h2>
-            <p>Applications are open across all programs in the KIMS academic portfolio:</p>
+            <p>Application dates have not been announced yet. All programs and seat numbers depend on approval from the relevant authorities, and the final list will be published before applications begin.</p>
+
+            <h2>Programs We Are Planning</h2>
+
             <ul>
-                <li><strong>MBBS</strong> — 150 seats | 5.5 years | NEET-UG required</li>
-                <li><strong>MD (All Branches)</strong> — Various seats | 3 years | NEET-PG required</li>
-                <li><strong>MS (All Branches)</strong> — Various seats | 3 years | NEET-PG required</li>
-                <li><strong>PG Diploma Programs</strong> — 2 years | NEET-PG required</li>
-                <li><strong>DM / MCh (Super Speciality)</strong> — 2–3 seats per branch | 3 years | NEET-SS required
-                </li>
-                <li><strong>BMLT</strong> — 60 seats | 3+1 years | Merit-based</li>
-                <li><strong>B.Sc. Nursing</strong> — 60 seats | 4 years | Merit-based</li>
+                <li><strong>MBBS:</strong> NEET-UG required</li>
+                <li><strong>MD / MS:</strong> NEET-PG required</li>
+                <li><strong>PG Diploma programs:</strong> NEET-PG required</li>
+                <li><strong>DM / MCh (super speciality):</strong> NEET-SS required</li>
+                <li><strong>BMLT and B.Sc. Nursing:</strong> eligibility details to be announced</li>
             </ul>
 
             <figure class="article-img">
-                <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=900&q=80"
-                    alt="KIMS Admissions Office">
-                <figcaption>KIMS's Admissions Office is fully operational and ready to guide students and families
-                    through the application process.</figcaption>
+                <img src="https://images.unsplash.com/photo-1686624386665-4cd01b96d0f6?w=900&q=80" alt="Students writing in a classroom">
+                <figcaption>Representative image.</figcaption>
             </figure>
 
-            <h2>Why the Inaugural Batch is Special</h2>
-            <p>Students who join KIMS in 2028 are not just enrolling in a college — they are becoming part of its
-                founding story. The inaugural batch will help shape KIMS's culture, traditions, and student life. They
-                will be the first to benefit from brand-new infrastructure, world-class faculty, and a teaching hospital
-                that achieved full NMC certification before even the first class began.</p>
+            <h2>Why the First Batch Is Special</h2>
 
-            <blockquote>
-                "The students who join us in 2028 will always be our first. They carry with them the weight of a legacy
-                not yet written — and the incredible privilege of writing it themselves."
-                <cite>— Dr. Ramesh Nair, Dean &amp; Principal, KIMS</cite>
-            </blockquote>
+            <p>The first batch will help shape the culture, traditions and student life of KIMS from the very beginning.</p>
 
-            <h2>How to Apply</h2>
-            <p>Eligible students can apply through any of the following channels:</p>
+            <h2>How to Prepare</h2>
+
             <ol>
-                <li><strong>Online:</strong> Visit the admissions portal at KIMS's official website and complete the
-                    application form</li>
-                <li><strong>In-person:</strong> Visit the Admissions Office at Block A, KIMS Campus, Bellary —
-                    open Monday to Saturday, 9 AM to 5 PM</li>
-                <li><strong>Phone:</strong> Call the admissions helpline at <strong>+91 98765 43210</strong> for
-                    guidance</li>
-                <li><strong>Email:</strong> Send documents and queries to <a
-                        href="mailto:info@kimsbellary.com"
-                        style="color:var(--blue);font-weight:600">info@kimsbellary.com</a></li>
+                <li>Prepare for the NEET exam that applies to your program</li>
+                <li>Keep your mark sheets, identity proof and category certificates ready</li>
+                <li>Check this website for application dates</li>
+                <li>Send your questions to <a href="mailto:info@kimsbellary.com" style="color:var(--blue);font-weight:600">info@kimsbellary.com</a> or call <strong>+91 98765 43210</strong></li>
             </ol>
 
             <div class="highlight-box">
-                <h4>Important Admission Dates — 2028 Batch</h4>
-                <p>Application window open: March 15, 2028 &nbsp;·&nbsp; NEET-UG KEA counselling: April 2028
-                    &nbsp;·&nbsp; Management quota admissions: Rolling basis &nbsp;·&nbsp; Classes commence: June 2028
-                    &nbsp;·&nbsp; Orientation week: April 5–10, 2028</p>
+                <h4>At a Glance</h4>
+                <p>First batch: 2028 &nbsp;·&nbsp; Application dates: To be announced &nbsp;·&nbsp; Seats: Subject to approval</p>
             </div>
 
-            <h2>Scholarships &amp; Financial Support</h2>
-            <p>KIMS is committed to making quality medical education accessible. The college offers
-                merit-based scholarships for top NEET rankers, need-based fee concessions for economically weaker
-                section students, and installment payment facilities for fee management. Students from government school
-                backgrounds are given special consideration under KIMS's social equity policy.</p>
+            <h3>Talk to Us</h3>
 
-            <h3>Come Visit Us</h3>
-            <p>Prospective students and their families are warmly invited to visit the KIMS Campus for a guided
-                tour. Tours are available on weekdays between 10 AM and 3 PM by appointment. The tour covers academic
-                blocks, labs, simulation centre, library, hospital wards, hostel facilities, and the sports grounds.</p>
-            <p>To schedule a campus visit, call <strong>+91 98765 43210</strong> or drop an email to the admissions
-                office. We look forward to welcoming you to KIMS.</p>
+            <p>Our admissions office can answer questions from students and parents about programs, eligibility and fees.</p>
             <div class="article-tags"><span class="tag">Admissions</span><span class="tag">MBBS</span><span
                     class="tag">2028 Batch</span><span class="tag">NEET</span><span class="tag">Karnataka</span><span
                     class="tag">Inaugural</span></div>
@@ -1311,9 +127,9 @@
             <div class="sidebar-card">
                 <h4>Quick Facts</h4>
                 <ul class="quick-facts">
-                    <li><i data-lucide="calendar"></i><strong>Published</strong><span>March 15, 2028</span></li>
+                    <li><i data-lucide="calendar"></i><strong>Planned for</strong><span>2028</span></li>
                     <li><i data-lucide="tag"></i><strong>Category</strong><span>Admissions</span></li>
-                    <li><i data-lucide="user"></i><strong>Author</strong><span>Dr. Meera Nair</span></li>
+                    <li><i data-lucide="user"></i><strong>Author</strong><span>KIMS</span></li>
                     <li><i data-lucide="clock"></i><strong>Read Time</strong><span>3 min read</span></li>
                     <li><i data-lucide="building-2"></i><strong>Department</strong><span>Admissions Office</span></li>
                 </ul>
@@ -1323,25 +139,25 @@
                     <div class="sri-img"><img
                             src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=400&q=80" alt=""></div>
                     <div class="sri-body">
-                        <h5>NEET-UG 2028 Counselling — How KIMS Students Can Apply</h5><span>Feb 18, 2028</span>
+                        <h5>NEET-UG Counselling: A Guide for 2028 Applicants</h5><span>Planned for 2028</span>
                     </div>
                 </a><a href="inauguration.html" class="sidebar-related-item">
                     <div class="sri-img"><img
                             src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt=""></div>
                     <div class="sri-body">
-                        <h5>Grand Inauguration Ceremony of KIMS Campus</h5><span>April 2, 2028</span>
+                        <h5>KIMS Campus Inauguration Planned for 2028</h5><span>Planned for 2028</span>
                     </div>
                 </a><a href="faculty-appointments.html" class="sidebar-related-item">
                     <div class="sri-img"><img
                             src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&q=80" alt=""></div>
                     <div class="sri-body">
-                        <h5>Senior Faculty Appointments Announced Across All Departments</h5><span>Feb 10, 2028</span>
+                        <h5>Building the Founding Faculty of KIMS</h5><span>Planned for 2028</span>
                     </div>
                 </a>
             </div>
             <div class="apply-cta">
                 <h4>Join KIMS — Class of 2028</h4>
-                <p>Admissions open for all programs. Be part of something historic.</p><a href="admissions.html">Apply
+                <p>Our first batch begins in 2028. Be part of something historic.</p><a href="admissions.html">Apply
                     Now &rarr;</a>
             </div>
         </aside>
@@ -1355,24 +171,24 @@
                     <div class="nc-img"><img
                             src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=400&q=80" alt=""></div>
                     <div class="nc-body"><span class="news-cat cat-admissions">Admissions</span>
-                        <h3>NEET-UG 2028 Counselling — How KIMS Students Can Apply</h3>
-                        <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 18, 2028</span></div><span
+                        <h3>NEET-UG Counselling: A Guide for 2028 Applicants</h3>
+                        <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span></div><span
                             class="read-more-link">Read More <i data-lucide="arrow-right"></i></span>
                     </div>
                 </a><a href="inauguration.html" class="news-card reveal">
                     <div class="nc-img"><img
                             src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt=""></div>
                     <div class="nc-body"><span class="news-cat cat-events">Event</span>
-                        <h3>Grand Inauguration Ceremony of KIMS Campus</h3>
-                        <div class="nc-meta"><span><i data-lucide="calendar"></i>April 2, 2028</span></div><span
+                        <h3>KIMS Campus Inauguration Planned for 2028</h3>
+                        <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span></div><span
                             class="read-more-link">Read More <i data-lucide="arrow-right"></i></span>
                     </div>
                 </a><a href="faculty-appointments.html" class="news-card reveal">
                     <div class="nc-img"><img
                             src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&q=80" alt=""></div>
                     <div class="nc-body"><span class="news-cat cat-faculty">Faculty</span>
-                        <h3>Senior Faculty Appointments Announced Across All Departments</h3>
-                        <div class="nc-meta"><span><i data-lucide="calendar"></i>Feb 10, 2028</span></div><span
+                        <h3>Building the Founding Faculty of KIMS</h3>
+                        <div class="nc-meta"><span><i data-lucide="calendar"></i>Planned for 2028</span></div><span
                             class="read-more-link">Read More <i data-lucide="arrow-right"></i></span>
                     </div>
                 </a></div>
@@ -1382,7 +198,7 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-about">
-                <div class="footer-logo"><a href="index.html"><img src="./kims-logo-footer.png" alt="KIMS"></a></div>
+                <div class="footer-logo"><a href="index.html"><img src="assets/images/kims-logo-white.svg" alt="KIMS"></a></div>
                 <p>A brand new world-class medical institution at KIMS Campus, Bellary, Karnataka — committed to
                     shaping compassionate, skilled, and ethical doctors.</p>
                 <div class="footer-social"><a href="#" class="soc"><i class="fa-brands fa-facebook-f"></i></a><a
@@ -1462,37 +278,6 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <style>
-        .wa-float {
-            position: fixed;
-            bottom: 86px;
-            right: 24px;
-            width: 50px;
-            height: 50px;
-            background: #25D366;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 30px;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-            z-index: 9999;
-            transition: all 0.3s ease;
-        }
-
-
-        @media (max-width: 768px) {
-            .wa-float {
-                width: 50px;
-                height: 50px;
-                bottom: 86px;
-                right: 24px;
-                font-size: 28px;
-            }
-        }
-    </style>
 </body>
 
 </html>
