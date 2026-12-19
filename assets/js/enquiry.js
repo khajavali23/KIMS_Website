@@ -8,7 +8,7 @@ document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
 
     window.formspree('initForm', {
         formElement: form,
-        formId: 'moewnrba',
+        formId: form.getAttribute('action').split('/').pop(), // each form has its own Formspree inbox
         data: {
             // Email subject, e.g. "Website Enquiry - Fee Structure"
             _subject: function () {
